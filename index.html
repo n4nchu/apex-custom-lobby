@@ -337,14 +337,14 @@
   let saveT;
   function save(){
     clearTimeout(saveT);
-    saveT=setTimeout(async()=>{
-      try{ await window.storage.set('manifest:v2', JSON.stringify(S)); }catch(e){}
+    saveT=setTimeout(()=>{
+      try{ localStorage.setItem('manifest:v2', JSON.stringify(S)); }catch(e){}
     },350);
   }
   async function load(){
     try{
-      const r=await window.storage.get('manifest:v2');
-      const d=JSON.parse(r.value);
+      const raw=localStorage.getItem('manifest:v2');
+      const d=JSON.parse(raw);
       S={...S,...d};
       S.uid=S.players.reduce((m,p)=>Math.max(m,p.id),0)+1;
       S.players.forEach(p=>present.add(p.id));
